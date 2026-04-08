@@ -23,7 +23,7 @@ def clean_text(text: Optional[Any]) -> Optional[str]:
                 text = text.decode('utf-8', errors='replace')
 
         cleaned = text.encode('utf-8', errors='ignore').decode('utf-8')
- 
+
         import re
         cleaned = re.sub(r'[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]', '', cleaned)
         if len(cleaned) > 500:
